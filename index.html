@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automação de Comunicação Jurídica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Automação Jurídica</h1>
+        <p>Fluxo inteligente de notificações e relatórios para audiências.</p>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Navegação do sistema">
+      <button class="tab-button active" data-tab="dashboard">Dashboard</button>
+      <button class="tab-button" data-tab="comunicacoes">Comunicações</button>
+      <button class="tab-button" data-tab="relatorios">Relatórios</button>
+      <button class="tab-button" data-tab="config">Configurações</button>
+    </nav>
+
+    <main class="content">
+      <section id="dashboard" class="tab-panel active">
+        <div class="cards-grid">
+          <article class="card">
+            <h2 id="stat-cases">0</h2>
+            <p>Processos cadastrados</p>
+          </article>
+          <article class="card">
+            <h2 id="stat-notifications">0</h2>
+            <p>Notificações pendentes</p>
+          </article>
+          <article class="card">
+            <h2 id="stat-hearings">0</h2>
+            <p>Próximas audiências</p>
+          </article>
+        </div>
+
+        <section class="panel">
+          <h2>Últimas ações</h2>
+          <ul id="recent-activity" class="activity-list"></ul>
+        </section>
+      </section>
+
+      <section id="comunicacoes" class="tab-panel">
+        <div class="split">
+          <div class="panel">
+            <h2>Registrar novo ato</h2>
+            <form id="notification-form">
+              <label>Cliente
+                <input type="text" id="client-name" placeholder="Nome do cliente" required />
+              </label>
+              <label>Processo
+                <input type="text" id="case-number" placeholder="Número do processo" required />
+              </label>
+              <label>E-mail do cliente
+                <input type="email" id="client-email" placeholder="contato@cliente.com" />
+              </label>
+              <label>Telefone do cliente
+                <input type="tel" id="client-phone" placeholder="+5511999999999" />
+              </label>
+              <label>Canal de envio
+                <select id="event-channel" required>
+                  <option value="Email">E-mail</option>
+                  <option value="SMS">SMS</option>
+                  <option value="Ambos">Ambos</option>
+                </select>
+                <div id="backend-note" class="muted small" style="margin-top:6px;display:none;"></div>
+              </label>
+              <label>Tipo de ato
+                <select id="event-type" required>
+                  <option value="Novo ato processual">Novo ato processual</option>
+                  <option value="Prazo">Prazo</option>
+                  <option value="Decisão judicial">Decisão judicial</option>
+                  <option value="Audiência">Audiência</option>
+                </select>
+              </label>
+              <label>Descrição
+                <textarea id="event-description" rows="4" placeholder="Descrição da atualização" required></textarea>
+              </label>
+              <label>Data\thora
+                <input type="datetime-local" id="event-date" required />
+              </label>
+              <button type="submit" class="primary">Agendar notificação</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h2>Notificações agendadas</h2>
+            <div id="notification-list" class="table-scroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="relatorios" class="tab-panel">
+        <div class="panel">
+          <h2>Gerar relatório de audiência</h2>
+          <form id="report-form">
+            <label>Advogado responsável
+              <input type="text" id="attorney-name" placeholder="Nome do advogado" required />
+            </label>
+            <label>Data da audiência
+              <input type="date" id="hearing-date" required />
+            </label>
+            <label>Horário
+              <input type="time" id="hearing-time" required />
+            </label>
+            <label>Local / Link
+              <input type="text" id="hearing-location" placeholder="Local físico ou link de acesso" required />
+            </label>
+            <label>Processo / Caso
+              <input type="text" id="hearing-case" placeholder="Número do processo" required />
+            </label>
+            <label>Resumo e pontos essenciais
+              <textarea id="hearing-summary" rows="5" placeholder="Informações essenciais para o advogado" required></textarea>
+            </label>
+            <button type="submit" class="primary">Gerar relatório</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Relatórios gerados</h2>
+          <div id="report-list" class="table-scroll"></div>
+        </div>
+      </section>
+
+      <section id="config" class="tab-panel">
+        <div class="panel">
+          <h2>Configurações de sistema</h2>
+          <p>Este protótipo já suporta:</p>
+          <ul>
+            <li>Envio automatizado de atualizações sobre atos processuais.</li>
+            <li>Relatórios estruturados de audiências com exportação.</li>
+            <li>Persistência local e visão imediata de status.</li>
+          </ul>
+          <p>Futuras integrações podem incluir:</p>
+          <ul>
+            <li>Integração com sistemas de gestão jurídica via API.</li>
+            <li>Envio de e-mails/SMS em massa.</li>
+            <li>Autenticação segura e controle de acesso por perfil.</li>
+          </ul>
+        </div>
+
+        <div class="panel security-panel">
+          <h2>Segurança e confidencialidade</h2>
+          <p>Os dados são armazenados localmente neste protótipo para preservar a confidencialidade.</p>
+          <p>Em produção, implemente:</p>
+          <ul>
+            <li>Criptografia em trânsito e em repouso.</li>
+            <li>Controle de acesso baseado em perfis.</li>
+            <li>Logs de auditoria e proteção contra vazamento de dados.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
