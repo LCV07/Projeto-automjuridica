@@ -45,3 +45,6 @@ Este protótipo inclui um backend Express que serve os arquivos estáticos e exp
 ## Observação
 
 Se o comando `npm` não for reconhecido, instale o Node.js em seu sistema antes de prosseguir.
+
+## Live Demo
+https://lcv-autjuridica.netlify.app/
